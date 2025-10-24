@@ -1,0 +1,63 @@
+########################################
+## Mock Auth Login
+########################################
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+########################################
+## Get All Tasks (with optional filter, sort, pagination)
+########################################
+GET http://localhost:3000/api/tasks?page=1&limit=10&status=pending&sort=createdAt&order=desc
+Accept: application/json
+Authorization: Bearer Ox8/+1xxe7kEv2eQ3urcxw==.5A94B0mYVRt+lWKZs1HLrzGgeRESE15S/kAmEy+DxNycfNl6uHfETMojfOnR8EBb611A+4ocua3h6sXfytKpeAZr1yJZPLmCV/rjWINRV+w=
+
+### 
+
+########################################
+## Create Task
+########################################
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+Authorization: Bearer Ox8/+1xxe7kEv2eQ3urcxw==.5A94B0mYVRt+lWKZs1HLrzGgeRESE15S/kAmEy+DxNycfNl6uHfETMojfOnR8EBb611A+4ocua3h6sXfytKpeAZr1yJZPLmCV/rjWINRV+w=
+
+{
+  "title": "Finish README",
+  "description": "Write README.md for project",
+  "status": "pending"
+}
+
+###
+
+########################################
+## Update Task by ID
+########################################
+PUT http://localhost:3000/api/tasks/1
+Content-Type: application/json
+Authorization: Bearer a
+
+{
+  "title": "Finish README (updated)",
+  "status": "completed"
+}
+
+###
+
+########################################
+## Delete Task by ID
+########################################
+DELETE http://localhost:3000/api/tasks/1
+Authorization: Bearer a
+
+###
+
+########################################
+## Example of getting a single task (optional if implemented)
+########################################
+GET http://localhost:3000/api/tasks/1
+Accept: application/json
+Authorization: Bearer a
